@@ -1,4 +1,6 @@
 import { exec } from 'child_process';
+import * as fs from 'fs';
+import * as path from 'path';
 import { promisify } from 'util';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -204,6 +206,7 @@ export class UpdateService {
           writer.destroy();
           reject(error);
         });
+
       });
     } catch (error) {
       console.error(`Erro ao baixar ${filename}: ${error}`);
@@ -368,9 +371,8 @@ export class UpdateService {
 
       console.log('\nIniciando treinamento automático a partir de erros...');
       try {
-        const { stdout, stderr } = await execAsync('node auto-train-with-mongodb.js', {
-          cwd: process.cwd(),
-        });
+        const scriptPath = path.join(process.cwd(), 'backend', 'auto-train-with-mongodb.js');
+        const { stdout, stderr } = await execAsync(`node "${scriptPath}"`);
 
         if (stdout) {
           console.log(stdout);
